@@ -1,0 +1,83 @@
+# Step 5a Chained-Arithmetic Distillation & Evaluation (D11 recipe + fixed max_steps + unfiltered parity)
+
+stage: s5a
+seed: 42
+loss_type: fkl
+policy: off
+lambda_on_policy: 0.0
+
+prompt:
+  version: "v2_boxed_ca1shot"
+  system_message: "Please reason step by step, and put your final answer within \\boxed{}."
+  user_template: "{question}"
+  few_shot_examples:
+    - question: |-
+        Start with 14. Apply these 3 operations in order:
+        1. add 5
+        2. subtract 3
+        3. multiply by 2
+
+        Output ONLY one line per step in the exact format "Step i: prev op val = result" (using +, -, or *), followed by "Final answer: \boxed{result}". Do not write any extra prose or LaTeX display blocks.
+      answer: |-
+        Step 1: 14 + 5 = 19
+        Step 2: 19 - 3 = 16
+        Step 3: 16 * 2 = 32
+        Final answer: \boxed{32}
+
+models:
+  student_name: Qwen/Qwen2.5-0.5B-Instruct
+  teacher_name: Qwen/Qwen2.5-3B-Instruct
+  teacher_adapter_path: null          # set to D3 0.5B r=16 adapter dir for Stage D3 (unmerged frozen PeftModel)
+  eval_model: Qwen/Qwen2.5-0.5B-Instruct
+  adapter_path: null
+  dtype: bf16
+  teacher_quantization: none
+
+lora:
+  r: 4
+  lora_alpha: 8                       # D15: r=4 only for Step 5a Stage 1 (lora_alpha = 2 * r)
+  lora_dropout: 0.05
+
+chained:
+  preset: add_sub_2d                  # D16: add_sub_2d locked after Stage C1a v2 (add_sub_3d_2d fallback if C1b hits ceiling)
+  base_seed: 2026
+  lengths: [4, 8, 12, 16]
+  extrap_k: 20
+  calib_per_k: 100
+  dev_per_k: 200
+  train_per_k: 500                    # 2,000 total (500 each at k=4,8,12,16 -> all eval lengths in-distribution)
+  eval_per_k: 500                     # 2,000 total held-out reporting split
+  sft_teacher_per_k: 1000             # 4,000 disjoint chains for D3 teacher training (distilled from 3B)
+  eval_extrap_n: 500                  # 500 chains at k=20 (explicitly labelled OOD extrapolation)
+  step6_lengths: [8, 12]
+  step6_deltas: [1, 10]
+  d3_e2e_margin: 0.02                 # pre-registered D3 equivalence margin: +-2.0 pp end-to-end
+  d3_step_margin: 0.003               # pre-registered D3 equivalence margin: +-0.30 pp per step
+  d3_slope_margin: 0.003              # pre-registered D3 equivalence margin: +-0.30 pp/step on shift_gap slope
+  d3_teacher_max_steps: 375           # explicit 3 epochs on 4,000 sft_teacher rows (3 * ceil(4000/32) = 375)
+
+generation:
+  rollout:
+    do_sample: true
+    temperature: 0.7
+    top_p: 0.95
+    max_new_tokens: 768
+    batch_size: 32                    # D11 frozen rollout batch size (matches step3/step4 configs)
+
+train:
+  filter_teacher_correct: false       # zero length skew & identical prompt set across all arms/teachers
+  expected_task: null                 # populated automatically as 'chained_arith:<preset>' by run_chained_arith.py
+  epochs: 3
+  max_steps: 189                      # exact 3 * ceil(2000/32) = 189 optimizer steps across every rank/policy/teacher
+  per_device_batch_size: 2
+  grad_accum_steps: 16                # effective batch size = 32 (D11)
+  lr: 2.0e-4                          # D11 frozen LR
+  lr_scheduler: cosine
+  warmup_ratio: 0.05
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  kl_chunk_size: 64
+  max_seq_len: 1024
+  gradient_checkpointing: true
+  log_every_steps: 5
+  save_every_epochs: 1

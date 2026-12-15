@@ -1,0 +1,22 @@
+# Secrets / local environment overrides
+.env
+.env.local
+
+# Python / environments
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Heavy artifacts & external storage
+checkpoints/*
+!checkpoints/README.md
+outputs/smoke_*/
+*.tar.gz
+incoming/
+
+# OS / editor
+.DS_Store
+*.swp
+.ipynb_checkpoints/

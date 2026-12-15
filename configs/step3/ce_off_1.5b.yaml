@@ -1,0 +1,16 @@
+# Step 3 (Stage A2): Off-Policy Cross-Entropy reference baseline (Pair B: 1.5B <- 3B)
+stage: s3_1.5b
+loss_type: ce
+policy: "off"
+lambda_on_policy: 0.0
+
+models:
+  student_name: Qwen/Qwen2.5-1.5B-Instruct
+  eval_model: Qwen/Qwen2.5-1.5B-Instruct
+
+train:
+  per_device_batch_size: 2
+  grad_accum_steps: 16
+  gradient_checkpointing: true
+  epochs: 3
+  lr: 1.0e-4

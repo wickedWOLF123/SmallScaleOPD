@@ -1,0 +1,15 @@
+# Pinned core dependencies (verified with Python 3.12, Dec 2026)
+# Note on Google Colab: Colab preinstalls a CUDA-matched torch build; if pip tries
+# to replace Colab's CUDA torch, install non-torch packages with:
+#   pip install transformers==5.26.0 peft==0.22.0 trl==1.19.0 datasets==5.2.0 accelerate==1.16.0 pyyaml==6.0.4 tqdm==4.70.1
+torch==2.15.0
+transformers==5.26.0
+peft==0.22.0
+trl==1.19.0
+datasets==5.2.0
+accelerate==1.16.0
+pyyaml==6.0.4
+tqdm==4.70.1
+matplotlib==3.11.2
+pytest==9.2.0
+bitsandbytes>=0.45.0; sys_platform == "linux"

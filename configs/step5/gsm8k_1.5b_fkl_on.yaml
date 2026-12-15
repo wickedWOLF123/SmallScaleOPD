@@ -1,0 +1,26 @@
+# Step 5b: Pair B (1.5B <- 3B) On-Policy Forward KL on GSM8K (D11 frozen recipe)
+stage: s5b_1.5b
+loss_type: fkl
+policy: "on"
+lambda_on_policy: 1.0
+
+models:
+  student_name: Qwen/Qwen2.5-1.5B-Instruct
+  teacher_name: Qwen/Qwen2.5-3B-Instruct
+  eval_model: Qwen/Qwen2.5-1.5B-Instruct
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+
+generation:
+  rollout:
+    batch_size: 32
+
+train:
+  per_device_batch_size: 2
+  grad_accum_steps: 16
+  gradient_checkpointing: true
+  epochs: 3
+  lr: 2.0e-4

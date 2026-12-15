@@ -1,0 +1,13 @@
+# Step 1 Pilot Run, second student-teacher pair (DECISIONS.md D7b):
+# 1.5B student <- 3B teacher, Forward KL + On-Policy (lambda = 1.0)
+# Identical to configs/pilot/fkl_on.yaml except for the student model and stage tag.
+# Inherits all other shared settings from configs/base.yaml.
+
+stage: p1_1.5b
+loss_type: fkl
+policy: "on"
+lambda_on_policy: 1.0
+
+models:
+  student_name: Qwen/Qwen2.5-1.5B-Instruct
+  eval_model: Qwen/Qwen2.5-1.5B-Instruct

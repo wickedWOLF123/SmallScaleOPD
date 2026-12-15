@@ -1,0 +1,55 @@
+# Step 5a Stage C1a: Eval-Only Chained-Arithmetic Calibration
+
+stage: s5a_calib
+seed: 42
+loss_type: none
+policy: none
+lambda_on_policy: 0.0
+
+prompt:
+  version: "v2_boxed_ca1shot"
+  system_message: "Please reason step by step, and put your final answer within \\boxed{}."
+  user_template: "{question}"
+  few_shot_examples:
+    - question: |-
+        Start with 14. Apply these 3 operations in order:
+        1. add 5
+        2. subtract 3
+        3. multiply by 2
+
+        Output ONLY one line per step in the exact format "Step i: prev op val = result" (using +, -, or *), followed by "Final answer: \boxed{result}". Do not write any extra prose or LaTeX display blocks.
+      answer: |-
+        Step 1: 14 + 5 = 19
+        Step 2: 19 - 3 = 16
+        Step 3: 16 * 2 = 32
+        Final answer: \boxed{32}
+
+chained:
+  base_seed: 2026
+  presets:
+    - add_sub_2d
+    - add_sub_3d_2d
+    - add_sub_3d
+    - mixed_3d
+  lengths: [4, 8, 12, 16]
+  calib_per_k: 100
+  smoke_per_k: 4
+  models:
+    - Qwen/Qwen2.5-3B-Instruct
+    - Qwen/Qwen2.5-0.5B-Instruct
+  thresholds:
+    teacher_min_step_acc: 0.99          # checked on EVERY k in {4,8,12,16} (0.99^16 ~ 85.1%)
+    teacher_min_step_parse: 0.95
+    student_min_step_err: 0.03          # plan target: 3%-12% per-step error
+    student_max_step_err: 0.12
+    student_k4_min_e2e: 0.50            # plan target: >=50% end-to-end at k=4
+    student_k4_minus_k16_min_drop: 0.15 # plan target: >=15 pp drop from k=4 to k=16
+    student_min_parse: 0.95
+
+generation:
+  eval:
+    do_sample: false
+    temperature: 0.0
+    top_p: 1.0
+    max_new_tokens: 768
+    batch_size: 16

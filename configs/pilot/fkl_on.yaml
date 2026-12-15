@@ -1,0 +1,7 @@
+# Step 1 Pilot Run: Forward KL + On-Policy (lambda = 1.0)
+# Inherits all shared settings from configs/base.yaml.
+
+stage: p1
+loss_type: fkl
+policy: "on"
+lambda_on_policy: 1.0

@@ -1,0 +1,114 @@
+# Shared base configuration for Distill-GSM8K
+# All relative paths are resolved against PROJECT_ROOT (distill-gsm8k/).
+# Environment variable overrides supported: PROJECT_ROOT, CHECKPOINTS_DIR, OUTPUTS_DIR.
+
+seed: 42
+stage: step0
+loss_type: none          # none | fkl | rkl
+policy: none             # none | off | on
+lambda_on_policy: 0.0    # 0.0 for off-policy, 1.0 for pure on-policy
+
+paths:
+  data_dir: data
+  splits_dir: data/splits
+  train_split_file: data/splits/train_2k_ids.json
+  dev_split_file: data/splits/dev_500_ids.json
+  eval_split_file: data/splits/eval_500_ids.json
+  terciles_file: data/splits/eval_500_terciles.json
+  teacher_cache_file: data/teacher_train_2k_v2_boxed.jsonl
+  epoch_response_cache_file: null   # optional Step 4 multi-epoch response cache (Arms 3, 4, 5)
+  outputs_dir: outputs
+  checkpoints_dir: ../checkpoints   # outside synced distill-gsm8k/ folder
+
+models:
+  student_name: Qwen/Qwen2.5-0.5B-Instruct
+  teacher_name: Qwen/Qwen2.5-3B-Instruct
+  teacher_adapter_path: null        # optional unmerged frozen PEFT adapter for D3 realizable teacher
+  eval_model: Qwen/Qwen2.5-0.5B-Instruct
+  adapter_path: null                # path to PEFT LoRA adapter dir when evaluating checkpoints
+  dtype: bf16                       # bf16 | fp16 | fp32 | auto (Colab L4/A100 native bf16)
+  teacher_quantization: none        # none | nf4 (4-bit fallback for 16GB VRAM)
+  attn_implementation: sdpa         # sdpa | flash_attention_2 | eager
+  trust_remote_code: false
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: none
+  task_type: CAUSAL_LM
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+data:
+  dataset_name: openai/gsm8k
+  dataset_config: main
+  pilot_train_size: 2000
+  dev_size: 500
+  pilot_eval_size: 500
+  split_seed: 42
+
+prompt:
+  version: "v2_boxed"
+  system_message: "Please reason step by step, and put your final answer within \\boxed{}."
+  user_template: "{question}"
+  few_shot_examples: []
+
+generation:
+  eval:
+    do_sample: false
+    temperature: 0.0
+    top_p: 1.0
+    max_new_tokens: 768
+    batch_size: 16
+  teacher_cache:
+    do_sample: false
+    temperature: 0.0
+    top_p: 1.0
+    max_new_tokens: 768
+    batch_size: 16
+  rollout:
+    do_sample: true
+    temperature: 0.7
+    top_p: 0.95
+    max_new_tokens: 768
+    batch_size: 16
+
+train:
+  filter_teacher_correct: true      # matched prompt subset across lambda=0 and lambda=1 (DECISIONS.md D5)
+  expected_task: null               # optional task tag (e.g. 'chained_arith:add_sub_3d_2d') to forbid GSM8K smoke fallback
+  epochs: 3
+  max_steps: null                   # optional hard step cap overriding epochs
+  per_device_batch_size: 4
+  grad_accum_steps: 8               # effective batch size = 32
+  lr: 5.0e-5
+  lr_scheduler: cosine
+  warmup_ratio: 0.05
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  kl_chunk_size: 64                 # chunked fp32 KL over ~152k vocab
+  max_seq_len: 1024                 # D9: 0-shot candD prompt (<=256) + 768 response <= 1024
+  gradient_checkpointing: false
+  kl_truncation_threshold: null     # Step 3 intervention: mask suffix after sustained KL cliff (nats)
+  kl_truncation_patience: 3         # consecutive tokens > threshold before truncating suffix
+  off_policy_noise_prob: 0.0        # Step 3 intervention: noisy prefix token replacement prob
+  log_every_steps: 5
+  save_every_epochs: 1
+
+probes:
+  num_perturbation_problems: 50
+  perturbation_seed: 42
+  post_perturbation_kl_tokens: 30
+  drift_num_bins: 20
+
+smoke:
+  num_examples: 20
+  max_steps: 10
+  max_new_tokens: 768
+  batch_size: 4

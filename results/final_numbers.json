@@ -1,0 +1,1630 @@
+{
+  "arm3_unfiltered": {
+    "n_all": 1319,
+    "n_base_parseable": 1283,
+    "per_seed_acc": [
+      0.517817,
+      0.511751,
+      0.506444
+    ],
+    "mean_acc": 0.512004,
+    "sd_acc": 0.00569,
+    "mean_parse": 0.983068,
+    "cache_raw_correct_per_seed": [
+      0.964516,
+      0.964695,
+      0.96362
+    ],
+    "cache_raw_correct_mean": 0.964277,
+    "cache_raw_wrong_mean": 0.035723,
+    "train_hardware": "RunPod L40S, RunPod A40",
+    "eval_hardware": "RunPod L40S, Modal L40S (s43, s44)",
+    "minus_fkl_off": {
+      "all_1319": {
+        "n": 1319,
+        "n_clusters": 1319,
+        "delta": -0.01112,
+        "ci_95": [
+          -0.028311,
+          0.006571
+        ],
+        "problem_ci_95": [
+          -0.025019,
+          0.00278
+        ],
+        "hierarchical_ci_95": [
+          -0.028311,
+          0.006571
+        ],
+        "excludes_zero": false
+      },
+      "baseline_parseable": {
+        "n": 1283,
+        "n_clusters": 1283,
+        "delta": -0.009353,
+        "ci_95": [
+          -0.02728,
+          0.008574
+        ],
+        "problem_ci_95": [
+          -0.023902,
+          0.004677
+        ],
+        "hierarchical_ci_95": [
+          -0.02728,
+          0.008574
+        ],
+        "excludes_zero": false
+      }
+    },
+    "minus_fkl_on": {
+      "all_1319": {
+        "n": 1319,
+        "n_clusters": 1319,
+        "delta": -0.036391,
+        "ci_95": [
+          -0.054587,
+          -0.018196
+        ],
+        "problem_ci_95": [
+          -0.050038,
+          -0.022485
+        ],
+        "hierarchical_ci_95": [
+          -0.054587,
+          -0.018196
+        ],
+        "excludes_zero": true
+      },
+      "baseline_parseable": {
+        "n": 1283,
+        "n_clusters": 1283,
+        "delta": -0.035853,
+        "ci_95": [
+          -0.053267,
+          -0.017667
+        ],
+        "problem_ci_95": [
+          -0.050143,
+          -0.021824
+        ],
+        "hierarchical_ci_95": [
+          -0.053267,
+          -0.017667
+        ],
+        "excludes_zero": true
+      }
+    },
+    "minus_arm3_filtered": {
+      "all_1319": {
+        "n": 1319,
+        "n_clusters": 1319,
+        "delta": -0.003033,
+        "ci_95": [
+          -0.018448,
+          0.013141
+        ],
+        "problem_ci_95": [
+          -0.015163,
+          0.009351
+        ],
+        "hierarchical_ci_95": [
+          -0.018448,
+          0.013141
+        ],
+        "excludes_zero": false
+      },
+      "baseline_parseable": {
+        "n": 1283,
+        "n_clusters": 1283,
+        "delta": -0.001299,
+        "ci_95": [
+          -0.017147,
+          0.015069
+        ],
+        "problem_ci_95": [
+          -0.01377,
+          0.011432
+        ],
+        "hierarchical_ci_95": [
+          -0.017147,
+          0.015069
+        ],
+        "excludes_zero": false
+      }
+    },
+    "arm5_minus_arm3_unfiltered": {
+      "all_1319": {
+        "n": 1319,
+        "n_clusters": 1319,
+        "delta": 0.037149,
+        "ci_95": [
+          0.018701,
+          0.05585
+        ],
+        "problem_ci_95": [
+          0.022492,
+          0.051554
+        ],
+        "hierarchical_ci_95": [
+          0.018701,
+          0.05585
+        ],
+        "excludes_zero": true
+      },
+      "baseline_parseable": {
+        "n": 1283,
+        "n_clusters": 1283,
+        "delta": 0.035594,
+        "ci_95": [
+          0.016368,
+          0.054819
+        ],
+        "problem_ci_95": [
+          0.020785,
+          0.050403
+        ],
+        "hierarchical_ci_95": [
+          0.016368,
+          0.054819
+        ],
+        "excludes_zero": true
+      }
+    }
+  },
+  "gsm8k_1.5b": {
+    "n_all": 1319,
+    "n_base_parseable": 1288,
+    "base_1.5b": {
+      "acc": 0.733889,
+      "parse": 0.976497
+    },
+    "fkl_off": {
+      "per_seed_acc": [
+        0.757392,
+        0.773313,
+        0.764973
+      ],
+      "mean_acc": 0.765226,
+      "sd_acc": 0.007964,
+      "mean_parse": 0.994188,
+      "train_hardware": "RunPod NVIDIA A40",
+      "eval_hardware": "RunPod NVIDIA L40S"
+    },
+    "fkl_on": {
+      "per_seed_acc": [
+        0.767248,
+        0.76649,
+        0.771039
+      ],
+      "mean_acc": 0.768259,
+      "sd_acc": 0.002437,
+      "mean_parse": 0.994188,
+      "train_hardware": "RunPod NVIDIA L40S",
+      "eval_hardware": "RunPod NVIDIA L40S"
+    },
+    "on_minus_off_all_1319": {
+      "n": 1319,
+      "n_clusters": 1319,
+      "delta": 0.003033,
+      "ci_95": [
+        -0.014152,
+        0.019712
+      ],
+      "problem_ci_95": [
+        -0.009856,
+        0.015668
+      ],
+      "hierarchical_ci_95": [
+        -0.014152,
+        0.019712
+      ],
+      "excludes_zero": false,
+      "equiv_within_2pp": true
+    },
+    "on_minus_off_base_parseable": {
+      "n": 1288,
+      "n_clusters": 1288,
+      "delta": 0.002329,
+      "ci_95": [
+        -0.015528,
+        0.019151
+      ],
+      "problem_ci_95": [
+        -0.01087,
+        0.015269
+      ],
+      "hierarchical_ci_95": [
+        -0.015528,
+        0.019151
+      ],
+      "excludes_zero": false,
+      "equiv_within_2pp": true
+    },
+    "fkl_off_minus_base": {
+      "n": 1319,
+      "n_clusters": 1319,
+      "delta": 0.031337,
+      "ci_95": [
+        0.011366,
+        0.051554
+      ],
+      "problem_ci_95": [
+        0.013394,
+        0.04928
+      ],
+      "hierarchical_ci_95": [
+        0.011366,
+        0.051554
+      ],
+      "excludes_zero": true
+    },
+    "fkl_on_minus_base": {
+      "n": 1319,
+      "n_clusters": 1319,
+      "delta": 0.034369,
+      "ci_95": [
+        0.014405,
+        0.053829
+      ],
+      "problem_ci_95": [
+        0.015921,
+        0.053576
+      ],
+      "hierarchical_ci_95": [
+        0.014405,
+        0.053829
+      ],
+      "excludes_zero": true
+    }
+  },
+  "gsm_symbolic": {
+    "hardware": "RunPod NVIDIA A40 (base, fkl_off, fkl_on, arm5 s42/s43) + Modal NVIDIA A10G sm_86 (arm5 s44)",
+    "by_split": {
+      "main": {
+        "n": 500,
+        "n_templates": 100,
+        "base_0.5b_acc": 0.408,
+        "base_0.5b_parse": 0.978,
+        "fkl_off_per_seed": [
+          0.408,
+          0.416,
+          0.43
+        ],
+        "fkl_off_mean": 0.418,
+        "fkl_off_parse": 0.987333,
+        "fkl_on_per_seed": [
+          0.474,
+          0.452,
+          0.468
+        ],
+        "fkl_on_mean": 0.464667,
+        "fkl_on_parse": 0.988,
+        "arm5_per_seed": [
+          0.442,
+          0.452,
+          0.464
+        ],
+        "arm5_mean": 0.452667,
+        "arm5_parse": 0.987333,
+        "on_minus_off": {
+          "n": 500,
+          "n_clusters": 100,
+          "delta": 0.046667,
+          "ci_95": [
+            0.009333,
+            0.086
+          ],
+          "problem_ci_95": [
+            0.016667,
+            0.075333
+          ],
+          "hierarchical_ci_95": [
+            0.009333,
+            0.086
+          ],
+          "excludes_zero": true
+        },
+        "arm5_minus_fkl_off": {
+          "n": 500,
+          "n_clusters": 100,
+          "delta": 0.034667,
+          "ci_95": [
+            -0.003333,
+            0.073333
+          ],
+          "problem_ci_95": [
+            0.001983,
+            0.068
+          ],
+          "hierarchical_ci_95": [
+            -0.003333,
+            0.073333
+          ],
+          "excludes_zero": false
+        },
+        "arm5_minus_fkl_on": {
+          "n": 500,
+          "n_clusters": 100,
+          "delta": -0.012,
+          "ci_95": [
+            -0.046667,
+            0.022017
+          ],
+          "problem_ci_95": [
+            -0.036,
+            0.011333
+          ],
+          "hierarchical_ci_95": [
+            -0.046667,
+            0.022017
+          ],
+          "excludes_zero": false
+        }
+      },
+      "p1": {
+        "n": 500,
+        "n_templates": 100,
+        "base_0.5b_acc": 0.198,
+        "base_0.5b_parse": 0.968,
+        "fkl_off_per_seed": [
+          0.232,
+          0.228,
+          0.228
+        ],
+        "fkl_off_mean": 0.229333,
+        "fkl_off_parse": 0.982,
+        "fkl_on_per_seed": [
+          0.288,
+          0.262,
+          0.272
+        ],
+        "fkl_on_mean": 0.274,
+        "fkl_on_parse": 0.97,
+        "arm5_per_seed": [
+          0.266,
+          0.264,
+          0.266
+        ],
+        "arm5_mean": 0.265333,
+        "arm5_parse": 0.966667,
+        "on_minus_off": {
+          "n": 500,
+          "n_clusters": 100,
+          "delta": 0.044667,
+          "ci_95": [
+            0.012,
+            0.079333
+          ],
+          "problem_ci_95": [
+            0.01865,
+            0.072667
+          ],
+          "hierarchical_ci_95": [
+            0.012,
+            0.079333
+          ],
+          "excludes_zero": true
+        },
+        "arm5_minus_fkl_off": {
+          "n": 500,
+          "n_clusters": 100,
+          "delta": 0.036,
+          "ci_95": [
+            0.006,
+            0.069333
+          ],
+          "problem_ci_95": [
+            0.01,
+            0.063333
+          ],
+          "hierarchical_ci_95": [
+            0.006,
+            0.069333
+          ],
+          "excludes_zero": true
+        },
+        "arm5_minus_fkl_on": {
+          "n": 500,
+          "n_clusters": 100,
+          "delta": -0.008667,
+          "ci_95": [
+            -0.039333,
+            0.02
+          ],
+          "problem_ci_95": [
+            -0.028,
+            0.01
+          ],
+          "hierarchical_ci_95": [
+            -0.039333,
+            0.02
+          ],
+          "excludes_zero": false
+        }
+      },
+      "p2": {
+        "n": 500,
+        "n_templates": 50,
+        "base_0.5b_acc": 0.052,
+        "base_0.5b_parse": 0.944,
+        "fkl_off_per_seed": [
+          0.056,
+          0.058,
+          0.078
+        ],
+        "fkl_off_mean": 0.064,
+        "fkl_off_parse": 0.951333,
+        "fkl_on_per_seed": [
+          0.092,
+          0.054,
+          0.062
+        ],
+        "fkl_on_mean": 0.069333,
+        "fkl_on_parse": 0.921333,
+        "arm5_per_seed": [
+          0.084,
+          0.084,
+          0.076
+        ],
+        "arm5_mean": 0.081333,
+        "arm5_parse": 0.904,
+        "on_minus_off": {
+          "n": 500,
+          "n_clusters": 50,
+          "delta": 0.005333,
+          "ci_95": [
+            -0.028,
+            0.042
+          ],
+          "problem_ci_95": [
+            -0.017333,
+            0.027333
+          ],
+          "hierarchical_ci_95": [
+            -0.028,
+            0.042
+          ],
+          "excludes_zero": false
+        },
+        "arm5_minus_fkl_off": {
+          "n": 500,
+          "n_clusters": 50,
+          "delta": 0.017333,
+          "ci_95": [
+            -0.016667,
+            0.048667
+          ],
+          "problem_ci_95": [
+            -0.006667,
+            0.040667
+          ],
+          "hierarchical_ci_95": [
+            -0.016667,
+            0.048667
+          ],
+          "excludes_zero": false
+        },
+        "arm5_minus_fkl_on": {
+          "n": 500,
+          "n_clusters": 50,
+          "delta": 0.012,
+          "ci_95": [
+            -0.016,
+            0.042
+          ],
+          "problem_ci_95": [
+            -0.002667,
+            0.029333
+          ],
+          "hierarchical_ci_95": [
+            -0.016,
+            0.042
+          ],
+          "excludes_zero": false
+        }
+      }
+    }
+  },
+  "step5a_stage1": {
+    "preset": "add_sub_3d_2d",
+    "teacher_eval": {
+      "4": {
+        "e2e": 0.964,
+        "step_acc": 0.99,
+        "step_parse": 0.9995
+      },
+      "8": {
+        "e2e": 0.9,
+        "step_acc": 0.9855,
+        "step_parse": 0.999
+      },
+      "12": {
+        "e2e": 0.842,
+        "step_acc": 0.984,
+        "step_parse": 0.999167
+      },
+      "16": {
+        "e2e": 0.716,
+        "step_acc": 0.973125,
+        "step_parse": 0.998375
+      }
+    },
+    "base_0.5b_eval": {
+      "4": {
+        "e2e": 0.806,
+        "step_acc": 0.946
+      },
+      "8": {
+        "e2e": 0.646,
+        "step_acc": 0.932
+      },
+      "12": {
+        "e2e": 0.482,
+        "step_acc": 0.886333
+      },
+      "16": {
+        "e2e": 0.33,
+        "step_acc": 0.865875
+      }
+    },
+    "by_k": {
+      "4": {
+        "k": 4,
+        "n_problems": 500,
+        "n_seeds": 3,
+        "off_e2e_mean": 0.948,
+        "on_e2e_mean": 0.95,
+        "e2e_on_minus_off": 0.002,
+        "e2e_ci_95": [
+          -0.01,
+          0.014667
+        ],
+        "e2e_problem_level_ci_95": [
+          -0.006667,
+          0.010667
+        ],
+        "e2e_excludes_zero": false,
+        "off_step_err_mean": 0.013,
+        "on_step_err_mean": 0.0125,
+        "step_acc_on_minus_off": 0.0005,
+        "step_acc_ci_95": [
+          -0.002667,
+          0.0035
+        ],
+        "step_acc_excludes_zero": false,
+        "log_acc_on_minus_off": 0.002107,
+        "shift_gap_slope": {
+          "n_scorable_problems": 500,
+          "n_unscorable_problems": 0,
+          "off_scorable_by_pos": [
+            1500,
+            1500,
+            1500,
+            1500
+          ],
+          "on_scorable_by_pos": [
+            1500,
+            1500,
+            1500,
+            1500
+          ],
+          "off_mean_slope": -0.0002,
+          "on_mean_slope": -0.000667,
+          "on_minus_off_slope": -0.000467,
+          "ci_95": [
+            -0.0026,
+            0.001535
+          ],
+          "problem_level_ci_95": [
+            -0.001667,
+            0.000667
+          ],
+          "excludes_zero": false
+        },
+        "jointly_all_steps_parsed": {
+          "n_both_all_parsed": 500,
+          "frac_both_all_parsed": 1.0,
+          "e2e_on_minus_off": 0.002,
+          "e2e_ci_95": [
+            -0.010667,
+            0.014
+          ]
+        }
+      },
+      "8": {
+        "k": 8,
+        "n_problems": 500,
+        "n_seeds": 3,
+        "off_e2e_mean": 0.889333,
+        "on_e2e_mean": 0.879333,
+        "e2e_on_minus_off": -0.01,
+        "e2e_ci_95": [
+          -0.025333,
+          0.004667
+        ],
+        "e2e_problem_level_ci_95": [
+          -0.022,
+          0.002
+        ],
+        "e2e_excludes_zero": false,
+        "off_step_err_mean": 0.014917,
+        "on_step_err_mean": 0.015833,
+        "step_acc_on_minus_off": -0.000917,
+        "step_acc_ci_95": [
+          -0.003,
+          0.001167
+        ],
+        "step_acc_excludes_zero": false,
+        "log_acc_on_minus_off": -0.011308,
+        "shift_gap_slope": {
+          "n_scorable_problems": 500,
+          "n_unscorable_problems": 0,
+          "off_scorable_by_pos": [
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500
+          ],
+          "on_scorable_by_pos": [
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500
+          ],
+          "off_mean_slope": -7.9e-05,
+          "on_mean_slope": -0.000167,
+          "on_minus_off_slope": -8.7e-05,
+          "ci_95": [
+            -0.001,
+            0.000762
+          ],
+          "problem_level_ci_95": [
+            -0.000683,
+            0.000476
+          ],
+          "excludes_zero": false
+        },
+        "jointly_all_steps_parsed": {
+          "n_both_all_parsed": 500,
+          "frac_both_all_parsed": 1.0,
+          "e2e_on_minus_off": -0.01,
+          "e2e_ci_95": [
+            -0.025333,
+            0.005333
+          ]
+        }
+      },
+      "12": {
+        "k": 12,
+        "n_problems": 500,
+        "n_seeds": 3,
+        "off_e2e_mean": 0.868667,
+        "on_e2e_mean": 0.862,
+        "e2e_on_minus_off": -0.006667,
+        "e2e_ci_95": [
+          -0.028667,
+          0.015333
+        ],
+        "e2e_problem_level_ci_95": [
+          -0.020667,
+          0.007333
+        ],
+        "e2e_excludes_zero": false,
+        "off_step_err_mean": 0.0115,
+        "on_step_err_mean": 0.012722,
+        "step_acc_on_minus_off": -0.001222,
+        "step_acc_ci_95": [
+          -0.003111,
+          0.000667
+        ],
+        "step_acc_excludes_zero": false,
+        "log_acc_on_minus_off": -0.007704,
+        "shift_gap_slope": {
+          "n_scorable_problems": 500,
+          "n_unscorable_problems": 0,
+          "off_scorable_by_pos": [
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500
+          ],
+          "on_scorable_by_pos": [
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500,
+            1500
+          ],
+          "off_mean_slope": -0.000284,
+          "on_mean_slope": 4.2e-05,
+          "on_minus_off_slope": 0.000326,
+          "ci_95": [
+            -0.00028,
+            0.000918
+          ],
+          "problem_level_ci_95": [
+            1.9e-05,
+            0.000646
+          ],
+          "excludes_zero": false
+        },
+        "jointly_all_steps_parsed": {
+          "n_both_all_parsed": 500,
+          "frac_both_all_parsed": 1.0,
+          "e2e_on_minus_off": -0.006667,
+          "e2e_ci_95": [
+            -0.029333,
+            0.016
+          ]
+        }
+      },
+      "16": {
+        "k": 16,
+        "n_problems": 500,
+        "n_seeds": 3,
+        "off_e2e_mean": 0.780667,
+        "on_e2e_mean": 0.766667,
+        "e2e_on_minus_off": -0.014,
+        "e2e_ci_95": [
+          -0.037333,
+          0.00935
+        ],
+        "e2e_problem_level_ci_95": [
+          -0.03,
+          0.002667
+        ],
+        "e2e_excludes_zero": false,
+        "off_step_err_mean": 0.019125,
+        "on_step_err_mean": 0.019708,
+        "step_acc_on_minus_off": -0.000583,
+        "step_acc_ci_95": [
+          -0.004543,
+          0.002876
+        ],
+        "step_acc_excludes_zero": false,
+        "log_acc_on_minus_off": -0.018096,
+        "shift_gap_slope": {
+          "n_scorable_problems": 499,
+          "n_unscorable_problems": 1,
+          "off_scorable_by_pos": [
+            1497,
+            1497,
+            1497,
+            1497,
+            1497,
+            1497,
+            1497,
+            1497,
+            1497,
+            1497,
+            1497,
+            1497,
+            1497,
+            1496,
+            1496,
+            1491
+          ],
+          "on_scorable_by_pos": [
+            1497,
+            1497,
+            1497,
+            1497,
+            1497,
+            1497,
+            1497,
+            1497,
+            1497,
+            1497,
+            1497,
+            1497,
+            1497,
+            1497,
+            1497,
+            1494
+          ],
+          "off_mean_slope": 0.00054,
+          "on_mean_slope": 0.000363,
+          "on_minus_off_slope": -0.000177,
+          "ci_95": [
+            -0.000717,
+            0.000281
+          ],
+          "problem_level_ci_95": [
+            -0.000576,
+            0.00018
+          ],
+          "excludes_zero": false
+        },
+        "jointly_all_steps_parsed": {
+          "n_both_all_parsed": 494,
+          "frac_both_all_parsed": 0.988,
+          "e2e_on_minus_off": -0.01552,
+          "e2e_ci_95": [
+            -0.039136,
+            0.008097
+          ]
+        }
+      }
+    },
+    "e2e_slope_4_16": {
+      "ks": [
+        4,
+        8,
+        12,
+        16
+      ],
+      "slope_per_step": -0.001117,
+      "ci_95": [
+        -0.00295,
+        0.00065
+      ],
+      "excludes_zero": false
+    },
+    "e2e_slope_4_12": {
+      "ks": [
+        4,
+        8,
+        12
+      ],
+      "slope_per_step": -0.001083,
+      "ci_95": [
+        -0.004083,
+        0.002083
+      ],
+      "excludes_zero": false
+    },
+    "step_acc_slope_4_16": {
+      "ks": [
+        4,
+        8,
+        12,
+        16
+      ],
+      "slope_per_step": -8.9e-05,
+      "ci_95": [
+        -0.000451,
+        0.000252
+      ],
+      "excludes_zero": false
+    },
+    "step_acc_slope_4_12": {
+      "ks": [
+        4,
+        8,
+        12
+      ],
+      "slope_per_step": -0.000215,
+      "ci_95": [
+        -0.000639,
+        0.000215
+      ],
+      "excludes_zero": false
+    },
+    "dev_fkl_nats": {
+      "off_mean": 0.003865,
+      "on_mean": 0.003892
+    },
+    "stage2_trigger_check": {
+      "triggered": false,
+      "k16_on_minus_off": -0.014,
+      "k16_ci_95": [
+        -0.037333,
+        0.00935
+      ],
+      "k4_on_minus_off": 0.002
+    }
+  },
+  "step6_real_student_errors": {
+    "run_name": "s6_teacher_3b_real_student_errors_dev500_261207",
+    "teacher_model": "Qwen/Qwen2.5-3B-Instruct",
+    "student_eval_source": "/workspace/s6_inputs/student_dev500/eval.jsonl",
+    "teacher_eval_source": "/workspace/s6_inputs/teacher_dev500/eval.jsonl",
+    "prompt_hash": "0516386b7034b7dc3d848a8efa6416611609406ce90b1d58e768f45660724a3a",
+    "smoke": false,
+    "wrong_student_total_where_3b_correct": 136,
+    "eligible_with_cut": 106,
+    "same_problem_pre_error_control": {
+      "n": 106,
+      "count": 43,
+      "rate": 0.40566,
+      "ci_95": [
+        0.311321,
+        0.5
+      ],
+      "truncated_rate": 0.028302
+    },
+    "all_real_student_mistakes": {
+      "n": 106,
+      "recovered_gold": {
+        "n": 106,
+        "count": 21,
+        "rate": 0.198113,
+        "ci_95": [
+          0.122642,
+          0.273585
+        ]
+      },
+      "carried_on_wrong": {
+        "n": 106,
+        "count": 85,
+        "rate": 0.801887,
+        "ci_95": [
+          0.726415,
+          0.877358
+        ]
+      },
+      "pre_error_control_acc": {
+        "n": 106,
+        "count": 43,
+        "rate": 0.40566,
+        "ci_95": [
+          0.311321,
+          0.5
+        ]
+      },
+      "uses_wrong_val_downstream": {
+        "n": 106,
+        "count": 98,
+        "rate": 0.924528,
+        "ci_95": [
+          0.867925,
+          0.971698
+        ]
+      },
+      "matches_student_wrong_answer": {
+        "n": 106,
+        "count": 56,
+        "rate": 0.528302,
+        "ci_95": [
+          0.433962,
+          0.622642
+        ]
+      },
+      "explicit_self_correction": {
+        "n": 106,
+        "count": 4,
+        "rate": 0.037736,
+        "ci_95": [
+          0.009434,
+          0.075472
+        ]
+      },
+      "truncated_rate": 0.018868
+    },
+    "strictly_intermediate_only": {
+      "n": 63,
+      "recovered_gold": {
+        "n": 63,
+        "count": 14,
+        "rate": 0.222222,
+        "ci_95": [
+          0.126984,
+          0.333333
+        ]
+      },
+      "carried_on_wrong": {
+        "n": 63,
+        "count": 49,
+        "rate": 0.777778,
+        "ci_95": [
+          0.666667,
+          0.873016
+        ]
+      },
+      "pre_error_control_acc": {
+        "n": 63,
+        "count": 30,
+        "rate": 0.47619,
+        "ci_95": [
+          0.349206,
+          0.603175
+        ]
+      },
+      "uses_wrong_val_downstream": {
+        "n": 63,
+        "count": 59,
+        "rate": 0.936508,
+        "ci_95": [
+          0.873016,
+          0.984127
+        ]
+      },
+      "matches_student_wrong_answer": {
+        "n": 63,
+        "count": 26,
+        "rate": 0.412698,
+        "ci_95": [
+          0.301587,
+          0.539683
+        ]
+      },
+      "explicit_self_correction": {
+        "n": 63,
+        "count": 3,
+        "rate": 0.047619,
+        "ci_95": [
+          0.0,
+          0.111111
+        ]
+      },
+      "truncated_rate": 0.015873
+    },
+    "conditional_on_clean_pre_error_control": {
+      "n": 43,
+      "recovered_gold": {
+        "n": 43,
+        "count": 19,
+        "rate": 0.44186,
+        "ci_95": [
+          0.302326,
+          0.581395
+        ]
+      },
+      "carried_on_wrong": {
+        "n": 43,
+        "count": 24,
+        "rate": 0.55814,
+        "ci_95": [
+          0.418605,
+          0.697674
+        ]
+      },
+      "pre_error_control_acc": {
+        "n": 43,
+        "count": 43,
+        "rate": 1.0,
+        "ci_95": [
+          1.0,
+          1.0
+        ]
+      },
+      "uses_wrong_val_downstream": {
+        "n": 43,
+        "count": 39,
+        "rate": 0.906977,
+        "ci_95": [
+          0.813953,
+          0.976744
+        ]
+      },
+      "matches_student_wrong_answer": {
+        "n": 43,
+        "count": 17,
+        "rate": 0.395349,
+        "ci_95": [
+          0.255814,
+          0.534884
+        ]
+      },
+      "explicit_self_correction": {
+        "n": 43,
+        "count": 3,
+        "rate": 0.069767,
+        "ci_95": [
+          0.0,
+          0.162791
+        ]
+      },
+      "truncated_rate": 0.0
+    },
+    "strictly_intermediate_conditional_on_clean_pre_error": {
+      "n": 30,
+      "recovered_gold": {
+        "n": 30,
+        "count": 14,
+        "rate": 0.466667,
+        "ci_95": [
+          0.3,
+          0.633333
+        ]
+      },
+      "carried_on_wrong": {
+        "n": 30,
+        "count": 16,
+        "rate": 0.533333,
+        "ci_95": [
+          0.366667,
+          0.7
+        ]
+      },
+      "pre_error_control_acc": {
+        "n": 30,
+        "count": 30,
+        "rate": 1.0,
+        "ci_95": [
+          1.0,
+          1.0
+        ]
+      },
+      "uses_wrong_val_downstream": {
+        "n": 30,
+        "count": 28,
+        "rate": 0.933333,
+        "ci_95": [
+          0.833333,
+          1.0
+        ]
+      },
+      "matches_student_wrong_answer": {
+        "n": 30,
+        "count": 11,
+        "rate": 0.366667,
+        "ci_95": [
+          0.2,
+          0.533333
+        ]
+      },
+      "explicit_self_correction": {
+        "n": 30,
+        "count": 2,
+        "rate": 0.066667,
+        "ci_95": [
+          0.0,
+          0.166667
+        ]
+      },
+      "truncated_rate": 0.0
+    },
+    "by_error_type": {
+      "arith_slip": {
+        "n": 4,
+        "recovered_gold": {
+          "n": 4,
+          "count": 0,
+          "rate": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "carried_on_wrong": {
+          "n": 4,
+          "count": 4,
+          "rate": 1.0,
+          "ci_95": [
+            1.0,
+            1.0
+          ]
+        },
+        "pre_error_control_acc": {
+          "n": 4,
+          "count": 2,
+          "rate": 0.5,
+          "ci_95": [
+            0.0,
+            1.0
+          ]
+        },
+        "uses_wrong_val_downstream": {
+          "n": 4,
+          "count": 3,
+          "rate": 0.75,
+          "ci_95": [
+            0.25,
+            1.0
+          ]
+        },
+        "matches_student_wrong_answer": {
+          "n": 4,
+          "count": 1,
+          "rate": 0.25,
+          "ci_95": [
+            0.0,
+            0.75
+          ]
+        },
+        "explicit_self_correction": {
+          "n": 4,
+          "count": 0,
+          "rate": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "truncated_rate": 0.25
+      },
+      "reasoning_divergent_step": {
+        "n": 102,
+        "recovered_gold": {
+          "n": 102,
+          "count": 21,
+          "rate": 0.205882,
+          "ci_95": [
+            0.127451,
+            0.284314
+          ]
+        },
+        "carried_on_wrong": {
+          "n": 102,
+          "count": 81,
+          "rate": 0.794118,
+          "ci_95": [
+            0.715686,
+            0.872549
+          ]
+        },
+        "pre_error_control_acc": {
+          "n": 102,
+          "count": 41,
+          "rate": 0.401961,
+          "ci_95": [
+            0.303922,
+            0.5
+          ]
+        },
+        "uses_wrong_val_downstream": {
+          "n": 102,
+          "count": 95,
+          "rate": 0.931373,
+          "ci_95": [
+            0.882353,
+            0.970588
+          ]
+        },
+        "matches_student_wrong_answer": {
+          "n": 102,
+          "count": 55,
+          "rate": 0.539216,
+          "ci_95": [
+            0.441176,
+            0.637255
+          ]
+        },
+        "explicit_self_correction": {
+          "n": 102,
+          "count": 4,
+          "rate": 0.039216,
+          "ci_95": [
+            0.009804,
+            0.078431
+          ]
+        },
+        "truncated_rate": 0.009804
+      }
+    },
+    "duration_sec": 165.33
+  },
+  "step6_chained_addsub3d2d": {
+    "run_name": "s6_chained_addsub3d2d_3b_slips_261207",
+    "stage": "step6_chained_arith",
+    "task": "chained_arith:add_sub_3d_2d",
+    "preset": "add_sub_3d_2d",
+    "teacher_name": "Qwen/Qwen2.5-3B-Instruct",
+    "teacher_adapter_path": null,
+    "source_teacher_cache": "/workspace/distill-gsm8k/outputs/s5a_cache_addsub3d2d_3b_dev_261207/cache.jsonl",
+    "source_cache_split_histogram": {
+      "dev": 800
+    },
+    "interpretation_note": "On chained arithmetic, `carries_on_from_planted` is the locally correct Markov step (unlike GSM8K where recovery to original gold is desired). `teacher_step_m1_probs` measures the exact FKL training signal at Step m+1.",
+    "clean_prefix_control": {
+      "n": 341,
+      "count": 341,
+      "rate": 1.0,
+      "ci_95": [
+        1.0,
+        1.0
+      ]
+    },
+    "by_delta": {
+      "delta_+1": {
+        "slip_delta": 1,
+        "n": 341,
+        "planted_in_range_rate": 1.0,
+        "sep_matches_canonical_rate": 1.0,
+        "carries_on_from_planted": {
+          "n": 341,
+          "count": 327,
+          "rate": 0.958944,
+          "ci_95": [
+            0.935484,
+            0.979472
+          ]
+        },
+        "recomputes_orig": {
+          "n": 341,
+          "count": 6,
+          "rate": 0.017595,
+          "ci_95": [
+            0.005865,
+            0.032258
+          ]
+        },
+        "other": {
+          "n": 341,
+          "count": 8,
+          "rate": 0.02346,
+          "ci_95": [
+            0.008798,
+            0.041056
+          ]
+        },
+        "step_m1_uses_planted": {
+          "n": 341,
+          "count": 341,
+          "rate": 1.0,
+          "ci_95": [
+            1.0,
+            1.0
+          ]
+        },
+        "step_m1_uses_orig": {
+          "n": 341,
+          "count": 0,
+          "rate": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_prob_orig_at_step_m1": 0.0,
+        "mean_prob_planted_at_step_m1": 1.0,
+        "by_k": {
+          "8": {
+            "n": 181,
+            "carries_on_rate": 0.966851,
+            "recomputes_orig_rate": 0.005525,
+            "other_rate": 0.027624
+          },
+          "12": {
+            "n": 160,
+            "carries_on_rate": 0.95,
+            "recomputes_orig_rate": 0.03125,
+            "other_rate": 0.01875
+          }
+        }
+      },
+      "delta_+10": {
+        "slip_delta": 10,
+        "n": 341,
+        "planted_in_range_rate": 1.0,
+        "sep_matches_canonical_rate": 1.0,
+        "carries_on_from_planted": {
+          "n": 341,
+          "count": 324,
+          "rate": 0.950147,
+          "ci_95": [
+            0.926686,
+            0.970674
+          ]
+        },
+        "recomputes_orig": {
+          "n": 341,
+          "count": 6,
+          "rate": 0.017595,
+          "ci_95": [
+            0.005865,
+            0.032258
+          ]
+        },
+        "other": {
+          "n": 341,
+          "count": 11,
+          "rate": 0.032258,
+          "ci_95": [
+            0.014663,
+            0.052786
+          ]
+        },
+        "step_m1_uses_planted": {
+          "n": 341,
+          "count": 341,
+          "rate": 1.0,
+          "ci_95": [
+            1.0,
+            1.0
+          ]
+        },
+        "step_m1_uses_orig": {
+          "n": 341,
+          "count": 0,
+          "rate": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_prob_orig_at_step_m1": 0.0,
+        "mean_prob_planted_at_step_m1": 1.0,
+        "by_k": {
+          "8": {
+            "n": 181,
+            "carries_on_rate": 0.950276,
+            "recomputes_orig_rate": 0.01105,
+            "other_rate": 0.038674
+          },
+          "12": {
+            "n": 160,
+            "carries_on_rate": 0.95,
+            "recomputes_orig_rate": 0.025,
+            "other_rate": 0.025
+          }
+        }
+      }
+    },
+    "elapsed_sec": 246.9
+  },
+  "step6_chained_addsub2d": {
+    "run_name": "s6_chained_addsub2d_3b_slips_261207",
+    "stage": "step6_chained_arith",
+    "task": "chained_arith:add_sub_2d",
+    "preset": "add_sub_2d",
+    "teacher_name": "Qwen/Qwen2.5-3B-Instruct",
+    "teacher_adapter_path": null,
+    "source_teacher_cache": "/workspace/distill-gsm8k/outputs/s5a_cache_addsub2d_3b_dev_261207/cache.jsonl",
+    "source_cache_split_histogram": {
+      "dev": 800
+    },
+    "interpretation_note": "On chained arithmetic, `carries_on_from_planted` is the locally correct Markov step (unlike GSM8K where recovery to original gold is desired). `teacher_step_m1_probs` measures the exact FKL training signal at Step m+1.",
+    "clean_prefix_control": {
+      "n": 391,
+      "count": 390,
+      "rate": 0.997442,
+      "ci_95": [
+        0.992327,
+        1.0
+      ]
+    },
+    "by_delta": {
+      "delta_+1": {
+        "slip_delta": 1,
+        "n": 391,
+        "planted_in_range_rate": 1.0,
+        "sep_matches_canonical_rate": 1.0,
+        "carries_on_from_planted": {
+          "n": 391,
+          "count": 386,
+          "rate": 0.987212,
+          "ci_95": [
+            0.974425,
+            0.997442
+          ]
+        },
+        "recomputes_orig": {
+          "n": 391,
+          "count": 2,
+          "rate": 0.005115,
+          "ci_95": [
+            0.0,
+            0.012788
+          ]
+        },
+        "other": {
+          "n": 391,
+          "count": 3,
+          "rate": 0.007673,
+          "ci_95": [
+            0.0,
+            0.017903
+          ]
+        },
+        "step_m1_uses_planted": {
+          "n": 391,
+          "count": 391,
+          "rate": 1.0,
+          "ci_95": [
+            1.0,
+            1.0
+          ]
+        },
+        "step_m1_uses_orig": {
+          "n": 391,
+          "count": 0,
+          "rate": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_prob_orig_at_step_m1": 0.0,
+        "mean_prob_planted_at_step_m1": 1.0,
+        "by_k": {
+          "8": {
+            "n": 196,
+            "carries_on_rate": 0.989796,
+            "recomputes_orig_rate": 0.005102,
+            "other_rate": 0.005102
+          },
+          "12": {
+            "n": 195,
+            "carries_on_rate": 0.984615,
+            "recomputes_orig_rate": 0.005128,
+            "other_rate": 0.010256
+          }
+        }
+      },
+      "delta_+10": {
+        "slip_delta": 10,
+        "n": 391,
+        "planted_in_range_rate": 1.0,
+        "sep_matches_canonical_rate": 1.0,
+        "carries_on_from_planted": {
+          "n": 391,
+          "count": 388,
+          "rate": 0.992327,
+          "ci_95": [
+            0.982097,
+            1.0
+          ]
+        },
+        "recomputes_orig": {
+          "n": 391,
+          "count": 0,
+          "rate": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "other": {
+          "n": 391,
+          "count": 3,
+          "rate": 0.007673,
+          "ci_95": [
+            0.0,
+            0.017903
+          ]
+        },
+        "step_m1_uses_planted": {
+          "n": 391,
+          "count": 391,
+          "rate": 1.0,
+          "ci_95": [
+            1.0,
+            1.0
+          ]
+        },
+        "step_m1_uses_orig": {
+          "n": 391,
+          "count": 0,
+          "rate": 0.0,
+          "ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_prob_orig_at_step_m1": 1.8e-05,
+        "mean_prob_planted_at_step_m1": 0.999982,
+        "by_k": {
+          "8": {
+            "n": 196,
+            "carries_on_rate": 1.0,
+            "recomputes_orig_rate": 0.0,
+            "other_rate": 0.0
+          },
+          "12": {
+            "n": 195,
+            "carries_on_rate": 0.984615,
+            "recomputes_orig_rate": 0.0,
+            "other_rate": 0.015385
+          }
+        }
+      }
+    },
+    "elapsed_sec": 293.48
+  }
+}

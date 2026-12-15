@@ -1,0 +1,26 @@
+# Step 4 (Stage B, Arm 4): Off-Policy Forward KL on teacher solutions with planted arithmetic slip + teacher relabelling
+# Locked to D11 recipe. Only run if Step 6 shows meaningful teacher correction (decision D12).
+stage: s4_arm4
+loss_type: fkl
+policy: "off"
+lambda_on_policy: 0.0
+
+paths:
+  epoch_response_cache_file: data/arm4_teacher_slipped_v2_boxed.jsonl
+
+models:
+  student_name: Qwen/Qwen2.5-0.5B-Instruct
+  eval_model: Qwen/Qwen2.5-0.5B-Instruct
+
+generation:
+  rollout:
+    batch_size: 32
+
+train:
+  expected_cache_mode: arm4_teacher_slipped
+  require_cache_seed_match: false   # D12: one deterministic cache shared across seeds 42, 43, 44
+  per_device_batch_size: 2
+  grad_accum_steps: 16
+  gradient_checkpointing: true
+  epochs: 3
+  lr: 2.0e-4

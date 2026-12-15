@@ -1,0 +1,26 @@
+# Step 4 (Stage B, Arm 3): Off-Policy Forward KL with fresh teacher sample per epoch (variety alone)
+# Locked to D11 recipe. Update epoch_response_cache_file after copying audited cache to data/ and locking D12.
+stage: s4_arm3
+loss_type: fkl
+policy: "off"
+lambda_on_policy: 0.0
+
+paths:
+  epoch_response_cache_file: data/arm3_teacher_sampled_e3_v2_boxed.jsonl
+
+models:
+  student_name: Qwen/Qwen2.5-0.5B-Instruct
+  eval_model: Qwen/Qwen2.5-0.5B-Instruct
+
+generation:
+  rollout:
+    batch_size: 32
+
+train:
+  expected_cache_mode: arm3_teacher_sampled
+  require_cache_seed_match: true    # D12: one cache per training seed (42, 43, 44)
+  per_device_batch_size: 2
+  grad_accum_steps: 16
+  gradient_checkpointing: true
+  epochs: 3
+  lr: 2.0e-4
